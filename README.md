@@ -1,6 +1,6 @@
 # Chat with your PDF (RAG App)
 
-**[Try the live app](your-app-link-here)**
+**[Try the live app](https://veera-pdf-rag.streamlit.app/)**
 
 Upload a PDF, ask a question, and get an answer taken only from the document, with the source passages and similarity scores shown so you can check it.
 
@@ -9,7 +9,7 @@ Upload a PDF, ask a question, and get an answer taken only from the document, wi
 2. Each chunk is converted into an embedding (384 numbers) with all-MiniLM-L6-v2
 3. The question is embedded the same way, and cosine similarity finds the best chunks
 4. Chunks below a minimum score are dropped. If nothing passes, the app says it found nothing and does not call the LLM
-5. The best chunks are sent to an LLM (Groq, llama-3.1-8b-instant) with the instruction to answer ONLY from them
+5. The best chunks are sent to an LLM (Groq, openai/gpt-oss-120b) with the instruction to answer ONLY from them
 6. The answer is shown with the source passages
 
 ## Controls (sidebar)
@@ -18,7 +18,7 @@ Upload a PDF, ask a question, and get an answer taken only from the document, wi
 ## What I learned
 - On Day 7 my chatbot invented a PyTorch course when I asked it to quiz me on my own projects, because it had no way to know them. RAG fixes this by putting the real text into the prompt.
 - Chunking matters: too small loses context, too big mixes topics. Overlap keeps sentences from being cut in half.
-- A threshold is needed because search always returns a "best" result. My test question "What is the capital of France?" scored [your France score], so I set the minimum to [your choice].
+- A threshold is needed because search always returns a "best" result. My test question "What is the capital of France?" scored 0.00, so I set the minimum to 0.0.
 - Without the document, the model asked for more context instead of guessing. With the document, it answered correctly and named the passage it used.
 - Showing sources makes answers checkable.
 
